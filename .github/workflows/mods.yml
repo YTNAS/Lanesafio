@@ -1,0 +1,28 @@
+name: Lista de mods
+on:
+  push:
+    paths: ["mods/**", ".github/workflows/mods.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'FIN'
+          import hashlib, json, pathlib
+          lista = {}
+          for p in sorted(pathlib.Path("mods").glob("*.jar")):
+              d = p.read_bytes()
+              lista[p.name] = hashlib.sha1(b"blob %d\0" % len(d) + d).hexdigest()
+          pathlib.Path("mods.json").write_text(json.dumps(lista, indent=2))
+          FIN
+          git add mods.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "Actualizar lista de mods"
+            git push
+          fi
