@@ -1,0 +1,8 @@
+{
+  "server": "tu.ip.o.dominio:25565",
+  "minecraft": "1.21.1",
+  "loader": "0.20.1",
+  "ram_gb": 4,
+  "launcher_version": "1.0",
+  "launcher_url": ""
+}
